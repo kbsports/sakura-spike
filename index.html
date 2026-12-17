@@ -151,7 +151,7 @@ textarea{min-height:70px;resize:vertical}
       <div class="row"><label for="f_addr">ご住所<span class="req">必須</span></label><input id="f_addr" type="text" autocomplete="street-address"></div>
       <div class="row"><label for="f_tel">お電話番号<span class="req">必須</span></label><input id="f_tel" type="tel" autocomplete="tel"></div>
       <div class="row"><label for="f_mail">メールアドレス<span class="opt">任意</span></label><div><input id="f_mail" type="email" autocomplete="email" placeholder="例：sakura@example.com">
-        <p class="mail-help">📧 <b>ご注文後のご連絡（確認・お見積り・発送のお知らせなど）はメールでお送りします。</b>ご入力がない場合は、お電話でのご連絡になります。</p></div></div>
+        <p class="mail-help">📧 <b>ご注文後のご連絡（確認・お見積り・発送のお知らせなど）はメールでお送りします。</b>ご入力がない場合は、お電話でのご連絡になります。ご注文から1週間たっても確認メールが届かない場合は、KBスポーツ（メール：kbsports@twatwa.ne.jp／電話：0566-99-5522）へご連絡ください。</p></div></div>
       <div class="row"><label for="f_line">LINE ID（任意）</label><input id="f_line" type="text"></div>
       <div class="row"><label for="f_team">所属チーム名（任意）</label><input id="f_team" type="text"></div>
       <div class="row"><div class="lbl">SNSへの掲載</div><div class="seg" data-key="sns"></div></div>
@@ -1078,13 +1078,14 @@ async function submitOrder(){
   try{ _last.pdf=await buildPdf(no,text); }catch(e){ console.warn('PDF生成失敗',e); }
   showDone(no,sent);
 }
+const KB_MAIL_NOTE='<div style="margin:10px 0 0;padding:8px 10px;background:#fff8fa;border:1px dashed #d9a3b3;border-radius:6px;font-size:13px;line-height:1.7">ご注文から<b>1週間たっても確認メールが届かない場合</b>は、お手数ですがKBスポーツへご連絡ください。<br>メール：<a href="mailto:kbsports@twatwa.ne.jp" style="color:#b0305f">kbsports@twatwa.ne.jp</a>　電話：<a href="tel:0566995522" style="color:#b0305f">0566-99-5522</a></div>';
 function showDone(no,sent){
   const m=$('confirm-modal');
   m.innerHTML='<div class="modal-hd"><h2>'+(sent?'🌸 ご注文を受け付けました':'⚠ 送信できませんでした')+'</h2></div>'+
     '<div class="modal-bd"><div class="receipt">受付番号 '+no+'</div>'+
     (sent?'<p style="font-size:14px">KBスポーツへ注文内容を送信しました。受付番号はお問い合わせの際にお伝えください。下のボタンから注文控えのPDFを保存できます。</p>'
          :'<p style="font-size:14px">通信の状態により送信できませんでした。お手数ですが、注文控えのPDFを保存して、KBスポーツへお送りください。</p>')+
-    '</div><div class="modal-ft"><button class="btn sub" id="mClose">閉じる</button><button class="btn main" id="mPdf">📄 注文控えPDFを保存</button></div>';
+    KB_MAIL_NOTE+'</div><div class="modal-ft"><button class="btn sub" id="mClose">閉じる</button><button class="btn main" id="mPdf">📄 注文控えPDFを保存</button></div>';
   $('mClose').onclick=()=>$('confirm-ov').classList.remove('show');
   $('mPdf').onclick=()=>savePdf($('mPdf'));
 }
@@ -1097,6 +1098,7 @@ async function buildPdf(no,text){
     '<div style="font-size:16px;margin:6px 0 14px;color:#b0305f;font-weight:700">受付番号 '+no+'</div>'+
     '<img src="'+cv.toDataURL('image/png')+'" style="width:100%;border:1px solid #eee;border-radius:8px">'+
     '<pre style="white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.6;margin-top:14px">'+esc(text)+'</pre>'+
+    '<div style="font-size:12px;color:#333;margin-top:12px;line-height:1.7">ご注文から1週間たっても確認メールが届かない場合は、お手数ですがKBスポーツへご連絡ください。<br>メール：kbsports@twatwa.ne.jp　電話：0566-99-5522</div>'+
     '<div style="font-size:11px;color:#888;margin-top:10px">KBスポーツ（古海物産有限会社）</div>';
   document.body.appendChild(sheet);
   try{
